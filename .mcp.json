@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "asr-agent-webhooks": {
+      "url": "https://agentserviceranking.com/mcp/webhooks"
+    }
+  }
+}

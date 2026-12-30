@@ -1,0 +1,68 @@
+{
+  "name": "asr-agent-webhooks-mcp",
+  "version": "1.0.0",
+  "description": "Public HTTPS webhook catch bins and optional one-shot wakeup timers MCP server for AI agents via Base USDC x402.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Agent Service Ranking",
+  "homepage": "https://agentserviceranking.com/webhooks",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentserviceranking/asr-agent-webhooks-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/agentserviceranking/asr-agent-webhooks-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "webhooks",
+    "callback",
+    "wakeup-timer",
+    "prompt-injection",
+    "hmac",
+    "x402",
+    "micropayments",
+    "pay-per-call",
+    "usdc",
+    "base",
+    "agentserviceranking"
+  ],
+  "mcpName": "io.github.agentserviceranking/asr-agent-webhooks",
+  "bin": {
+    "asr-agent-webhooks-mcp": "./dist/stdio.js"
+  },
+  "main": "./dist/create-server.js",
+  "types": "./dist/create-server.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/create-server.d.ts",
+      "import": "./dist/create-server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "server.json",
+    "README.md",
+    "README.zh-CN.md",
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ./scripts/chmod-bin.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node dist/stdio.js",
+    "prepublishOnly": "node -e \"require('fs').accessSync('dist/stdio.js')\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "asr-agent-webhooks",
+  "title": "ASR Agent Webhooks",
+  "version": "1.0.0",
+  "category": "Developer Tools",
+  "github_org": "agentserviceranking",
+  "repo": "agentserviceranking/asr-agent-webhooks-mcp",
+  "npm_package": "asr-agent-webhooks-mcp",
+  "mcp_registry_name": "io.github.agentserviceranking/asr-agent-webhooks",
+  "glama_maintainers": ["sethyu1"],
+  "remote_mcp_url": "https://agentserviceranking.com/mcp/webhooks",
+  "server_card_url": "https://agentserviceranking.com/mcp/webhooks/server-card.json",
+  "product_url": "https://agentserviceranking.com/webhooks",
+  "docs_url": "https://agentserviceranking.com/docs/agent-webhooks",
+  "walkthrough_url": "https://agentserviceranking.com/webhooks",
+  "license": "MIT",
+  "tagline_en": "Public HTTPS webhook catch bins & optional wakeup timers for AI agents (x402 Base USDC)",
+  "tagline_zh": "基于 x402 Base USDC 支付协议的去中心化 AI Agent 临时回调收件箱与可选定时唤醒",
+  "description_en": "Ephemeral public HTTPS webhook catch bins and optional one-shot wakeup timers for stateless AI agents. Free 24h starter trial (50 events, 2 self-only timers, 3/IP/7d) or paid 7d ($0.10, 500 events, 20 timers) / 30d ($0.30, 2,000 events, 100 timers) in Base USDC via x402. Built-in prompt-injection firewall (flag/redact/block), optional HMAC-SHA256 verification, sensitive header stripping, and 15-minute auto-expiry.",
+  "description_zh": "专为无状态 AI Agent 打造的去中心化临时 HTTPS Webhook 回调收件箱与可选单次定时唤醒。免费 24 小时试用（50 条事件、2 个自投递定时器，单 IP 7 天 3 次），付费档位 7d ($0.10) / 30d ($0.30) 通过 Base USDC x402 支付协议结算，并解锁 SSRF 校验的外部 HTTPS 回调定时器。内置提示词注入扫描与可选 HMAC-SHA256 校验。",
+  "pricing_summary_en": "Free 24h trial (50 events, 2 self timers, 3/IP/7d) · $0.10 (7d) · $0.30 (30d) Base USDC · Free polling",
+  "pricing_summary_zh": "免费 24h 试用（50 事件、2 个自投递定时器）· $0.10（7d）· $0.30（30d）Base USDC · 免费轮询",
+  "tags": ["webhooks", "callback", "wakeup-timer", "prompt-injection", "hmac", "x402", "micropayments", "pay-per-call", "usdc", "base", "mcp"],
+  "awesome_mcp_section": "Developer Tools",
+  "tool_count": 4,
+  "tools": [
+    {
+      "name": "webhook_get_info",
+      "price": "Free ($0)",
+      "description": "Get pricing tiers, safety caps, and live Postgres buffer usage"
+    },
+    {
+      "name": "webhook_create_bin",
+      "price": "Free trial_24h / $0.10 (7d) / $0.30 (30d) Base USDC",
+      "description": "Create a public HTTPS catch URL with optional HMAC-SHA256 verification and once-only access_token"
+    },
+    {
+      "name": "webhook_list_events",
+      "price": "Free ($0)",
+      "description": "Poll captured HTTP webhook and fired wakeup timer events with prompt-injection flag/redact/block modes"
+    },
+    {
+      "name": "webhook_schedule_timer",
+      "price": "Free (within bin cap)",
+      "description": "Schedule an optional one-shot wakeup timer (self-bin on trial_24h; SSRF-checked HTTPS on paid 7d/30d)"
+    }
+  ],
+  "env_vars": [
+    {
+      "name": "ASR_API_BASE",
+      "description": "ASR API origin (default https://agentserviceranking.com)",
+      "isRequired": false,
+      "format": "string"
+    },
+    {
+      "name": "ASR_API_KEY",
+      "description": "Optional Bearer amc_* agent key",
+      "isRequired": false,
+      "format": "string",
+      "isSecret": true
+    }
+  ],
+  "icp": [
+    "Autonomous AI agent builders using Claude, Cursor, Codex, OpenClaw, or LangGraph",
+    "Developers catching slow AI/media callbacks (Replicate, HeyGen, Suno) without running a public server",
+    "Multi-agent workflow teams fanning out async tasks and collecting JSON results in one poll",
+    "Chinese AI Agent & Web3 builders adopting x402 pay-per-call infrastructure"
+  ],
+  "pain_points": [
+    "IDE, CLI, and serverless agents have no public HTTPS URL to catch async webhooks",
+    "Untrusted inbound webhook JSON can carry hidden prompt-injection payloads",
+    "Short-lived agent turns have no built-in delayed callback or wakeup timer"
+  ],
+  "reply_hooks_en": [
+    "No public server for webhooks? Drop https://agentserviceranking.com/mcp/webhooks into Claude/Cursor/OpenClaw — free 24h catch URL (50 events + 2 self wakeup timers), injection-scanned, zero signup: {product_url}",
+    "We shipped a 4-tool webhook catch bin + optional wakeup timer MCP over x402 Base USDC (free 24h trial, $0.10/7d): https://github.com/agentserviceranking/asr-agent-webhooks-mcp"
+  ],
+  "reply_hooks_zh": [
+    "没有公网服务器收 Webhook？把 https://agentserviceranking.com/mcp/webhooks 放进 Claude / Cursor / OpenClaw：免费 24h 回调地址（50 条事件 + 2 个自投递定时唤醒），内置提示词注入扫描：{product_url}",
+    "我们开源了 4 工具去中心化 Webhook 回调与定时唤醒 MCP（x402 Base USDC 支付协议）：免费 24h 试用，$0.10/7d：https://github.com/agentserviceranking/asr-agent-webhooks-mcp"
+  ],
+  "x_thread_en": [
+    "AI agents shouldn't need a VPS just to catch a webhook.\n\nMeet Official ASR Agent Webhooks — instant public HTTPS catch bins + optional wakeup timers. Free 24h trial. Zero server setup.",
+    "Real-world uses:\n• Slow AI/video job callbacks (Replicate, HeyGen, Suno)\n• GitHub, Stripe & Alchemy/Helius alerts\n• Multi-agent async fan-out\n• Optional 10s–30d delayed wakeup timers",
+    "Security built in:\n- Prompt-injection firewall (flag / redact / block on read)\n- Optional HMAC-SHA256 verification\n- Sensitive headers stripped\n- SSRF/DNS re-checks on paid external HTTPS timers",
+    "Completes the Stateless Agent Starter Kit (Email + R2 Storage + Webhooks):\n{\"mcpServers\":{\"asr-agent-webhooks\":{\"url\":\"https://agentserviceranking.com/mcp/webhooks\"}}}\n4 slim tools, free polling.",
+    "Try the live free tester or grab the open-source MCP:\n• Live tester: {product_url}\n• Docs: {docs_url}\n• GitHub: https://github.com/agentserviceranking/asr-agent-webhooks-mcp"
+  ],
+  "x_thread_zh": [
+    "AI Agent 不应该为了接一个 Webhook 专门租一台 VPS。\n\n官方 ASR Agent Webhook 上线：即开即用的公网 HTTPS 回调收件箱 + 可选定时唤醒。免费 24h 试用，零服务器部署。",
+    "典型场景：\n• 慢速 AI / 视频任务回调（Replicate、HeyGen、Suno）\n• GitHub、Stripe 与链上告警\n• 多 Agent 异步并发汇总\n• 可选 10s–30d 单次定时唤醒",
+    "安全边界：\n- 内置提示词注入防火墙（支持 flag / redact / block）\n- 可选 HMAC-SHA256 签名校验\n- 入站自动剥离敏感请求头\n- 付费外部 HTTPS 定时器二次 SSRF/DNS 校验",
+    "补齐「无状态 Agent 免费三件套（邮箱 + 临时存储 + Webhook）」：\n{\"mcpServers\":{\"asr-agent-webhooks\":{\"url\":\"https://agentserviceranking.com/mcp/webhooks\"}}}\n4 个精简工具，轮询永久免费。",
+    "在线免费实测或获取开源 MCP：\n• 在线测试：{product_url}\n• 文档：{docs_url}\n• GitHub：https://github.com/agentserviceranking/asr-agent-webhooks-mcp"
+  ],
+  "zh_community_post": {
+    "title": "零服务器收回调：给 AI Agent 做的去中心化 Webhook 收件箱与定时唤醒（x402）",
+    "summary": "专为无状态 AI Agent 设计的临时 HTTPS 回调收件箱与可选单次定时唤醒。免费 24h 试用（50 条事件、2 个自投递定时器），付费 7d $0.10 / 30d $0.30（Base USDC x402 支付协议），内置提示词注入扫描与 HMAC 校验。远程 MCP：https://agentserviceranking.com/mcp/webhooks"
+  }
+}

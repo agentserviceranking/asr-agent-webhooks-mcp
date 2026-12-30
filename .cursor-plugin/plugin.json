@@ -1,0 +1,28 @@
+{
+  "name": "asr-agent-webhooks",
+  "displayName": "ASR Agent Webhooks",
+  "version": "1.0.0",
+  "description": "Public HTTPS webhook catch bins & optional wakeup timers for AI agents (x402 Base USDC)",
+  "author": {
+    "name": "Agent Service Ranking",
+    "url": "https://agentserviceranking.com"
+  },
+  "homepage": "https://agentserviceranking.com/webhooks",
+  "repository": "https://github.com/agentserviceranking/asr-agent-webhooks-mcp",
+  "license": "MIT",
+  "keywords": [
+    "webhooks",
+    "callback",
+    "wakeup-timer",
+    "prompt-injection",
+    "hmac",
+    "x402",
+    "micropayments",
+    "pay-per-call",
+    "usdc",
+    "base",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

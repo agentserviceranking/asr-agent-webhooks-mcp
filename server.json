@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.agentserviceranking/asr-agent-webhooks",
+  "title": "ASR Agent Webhooks",
+  "description": "Public HTTPS webhook catch bins & optional wakeup timers for AI agents (x402 Base USDC)",
+  "repository": {
+    "url": "https://github.com/agentserviceranking/asr-agent-webhooks-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agentserviceranking.com/mcp/webhooks"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "asr-agent-webhooks-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ASR_API_BASE",
+          "description": "ASR API origin (default https://agentserviceranking.com)",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "ASR_API_KEY",
+          "description": "Optional Bearer amc_* agent key",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

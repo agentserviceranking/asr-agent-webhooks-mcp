@@ -1,0 +1,85 @@
+name: Release & Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.45
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build package
+        run: npm run build
+
+      - name: Verify stdio entrypoint
+        run: node -e "require('fs').accessSync('dist/stdio.js')"
+
+      - name: Check or publish npm package
+        id: npm
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          PKG_NAME="$(node -p "require('./package.json').name")"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          echo "Target package: ${PKG_NAME}@${PKG_VER}"
+          if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "Already published on npm: ${PKG_NAME}@${PKG_VER}"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "${NPM_TOKEN}" ]; then
+            npm publish --access public
+            echo "Waiting 10s for npm registry propagation..."
+            sleep 10
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::NPM_TOKEN org secret is not set yet; skipped npm publish and MCP Registry publish for ${PKG_NAME}@${PKG_VER}."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download & verify mcp-publisher CLI
+        if: steps.npm.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          VER_NUM="${MCP_PUBLISHER_VERSION#v}"
+          ARCHIVE="mcp-publisher_linux_amd64.tar.gz"
+          CHECKSUMS="registry_${VER_NUM}_checksums.txt"
+          BASE_URL="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "${ARCHIVE}" "${BASE_URL}/${ARCHIVE}"
+          curl --fail --location --silent --show-error --output "${CHECKSUMS}" "${BASE_URL}/${CHECKSUMS}"
+          sha256sum --ignore-missing --check "${CHECKSUMS}"
+          tar -xzf "${ARCHIVE}" mcp-publisher
+          chmod +x mcp-publisher
+          ./mcp-publisher validate server.json
+
+      - name: Publish to Official MCP Registry via GitHub OIDC
+        if: steps.npm.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" --generate-notes || true

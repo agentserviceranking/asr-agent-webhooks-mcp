@@ -1,0 +1,24 @@
+# Smithery configuration for ASR Agent Webhooks (asr-agent-webhooks-mcp)
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      ASR_API_BASE:
+        type: string
+        default: "https://agentserviceranking.com"
+        description: "ASR API origin"
+      ASR_API_KEY:
+        type: string
+        description: "Optional Bearer amc_* agent key"
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'asr-agent-webhooks-mcp'],
+      env: Object.fromEntries(
+        Object.entries({
+          ASR_API_BASE: config.ASR_API_BASE,
+          ASR_API_KEY: config.ASR_API_KEY,
+        }).filter(([, v]) => Boolean(v))
+      ),
+    })
